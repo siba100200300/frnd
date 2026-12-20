@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friendship Proposal | Shiva 🫶</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background:
+        radial-gradient(circle at 15% 15%, rgba(153, 102, 255, 0.58), transparent 28rem),
+        radial-gradient(circle at 85% 78%, rgba(0, 210, 255, 0.48), transparent 25rem),
+        linear-gradient(135deg, #07111f 0%, #10172a 48%, #07111f 100%);
+    color: #f8fbff;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    overflow-x: hidden;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+}
+
+.content {
+    max-width: 800px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    padding: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 32px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.055));
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+}
+
+.tag {
+    display: inline-block;
+    color: rgba(235, 250, 255, 0.82);
+    font-family: "Segoe UI", sans-serif;
+    font-weight: 700;
+    letter-spacing: 6px;
+    font-size: 13px;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+h1 {
+    font-size: clamp(40px,9vw,95px);
+    margin: 25px 0;
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    text-shadow: 0 10px 32px rgba(0, 0, 0, 0.36);
+    animation: pulse 2s infinite alternate;
+}
+
+h1 span {
+    color: #bfefff;
+    font-style: italic;
+    text-shadow: 0 0 24px rgba(153, 228, 255, 0.58);
+}
+
+.heart {
+    font-size: 110px;
+    display: inline-block;
+    margin: 25px;
+    animation: heart 2s infinite;
+    filter: drop-shadow(0 10px 24px rgba(183, 220, 255, 0.30));
+}
+
+p {
+    color: rgba(238, 246, 255, 0.86);
+    font-size: 19px;
+    line-height: 1.9;
+    margin: 20px auto;
+    padding: 18px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.055);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.emojis {
+    font-size: clamp(35px,7vw,60px);
+    line-height: 1.8;
+    margin: 25px;
+    animation: float 3s infinite;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+button {
+    padding: 17px 25px;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.19), rgba(255, 255, 255, 0.07));
+    color: #ffffff;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    backdrop-filter: blur(16px) saturate(145%);
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    transition: .4s;
+}
+
+button:hover {
+    background: linear-gradient(135deg, rgba(180, 230, 255, 0.34), rgba(210, 180, 255, 0.18));
+    transform: scale(1.1);
+}
+
+.accept {
+    background: linear-gradient(135deg, rgba(180, 230, 255, 0.28), rgba(210, 180, 255, 0.16));
+}
+
+#success {
+    display: none;
+    animation: appear 1s ease;
+}
+
+#success h1 {
+    color: #ffffff;
+    text-shadow: 0 10px 32px rgba(0, 0, 0, 0.36);
+}
+
+.footer {
+    color: rgba(191, 239, 255, 0.78);
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-top: 40px;
+}
+
+.floating {
+    position: fixed;
+    bottom: -50px;
+    font-size: 30px;
+    pointer-events: none;
+    z-index: 8;
+    animation: rise 6s linear forwards;
+}
+
+@keyframes pulse {
+    to { transform: scale(1.06); }
+}
+
+@keyframes heart {
+    50% { transform: perspective(500px) rotateY(20deg) scale(1.2); }
+}
+
+@keyframes float {
+    50% { transform: translateY(-18px); }
+}
+
+@keyframes blink {
+    50% { opacity: .3; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(.3); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width:500px) {
+    p { font-size: 16px; }
+    .heart { font-size: 85px; }
+    .content { padding: 26px 16px; border-radius: 24px; }
+    .tag { letter-spacing: 3px; font-size: 11px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="blast"></canvas>
+<audio id="friendshipMusic" loop preload="metadata" playsinline>
+    <source src="./Hum-Nahin-Tere-SnapYT.App.mp3" type="audio/mpeg">
+</audio>
+
+<section class="screen">
+
+<div class="content" id="proposal">
+
+    <div class="tag">A SPECIAL MESSAGE FOR YOU</div>
+
+    <div class="heart">🤝</div>
+
+    <h1>
+        HEY<br>
+        <span>BEAUTIFUL!</span>
+    </h1>
+
+    <p>
+        I have something special to ask you...
+        <br>
+        You are a wonderful person.
+        I would love to have a beautiful
+        friendship with you.
+    </p>
+
+    <h1 style="font-size:clamp(30px,6vw,60px)">
+        WILL YOU BE<br>
+        MY FRIEND? 🥹
+    </h1>
+
+    <div class="emojis">
+        🌹 🫶 🦋 🤝 🌼
+        <br>
+        🎀 🫂 🧸 ✨ 🥳
+    </div>
+
+    <div class="buttons">
+
+        <button class="accept" onclick="acceptFriendship()">
+            🤝 ACCEPT FRIENDSHIP
+        </button>
+
+        <button onclick="thinkAgain()">
+            😊 THINK AGAIN
+        </button>
+
+    </div>
+
+    <div class="footer">
+        A LITTLE REQUEST FROM SHIVA
+    </div>
+
+</div>
+
+<div class="content" id="success">
+
+    <div class="tag">CONNECTION ESTABLISHED</div>
+
+    <div class="heart">🫂</div>
+
+    <h1>
+        FRIENDSHIP<br>
+        <span>ACCEPTED!</span>
+    </h1>
+
+    <p>
+        YAYYYYY! 🥳🫂
+        <br><br>
+        Thank you for accepting my friendship!
+        <br><br>
+        Shiva will always be your friend.
+        <br>
+        I promise to stay your friend,
+        share happiness, laughter and
+        beautiful memories.
+        <br><br>
+        No matter what happens,
+        may our friendship always shine! 🌟
+    </p>
+
+    <div class="emojis">
+        🥳 🎉 🌹 🫶 🦋
+        <br>
+        👑 🤝 🫂 🎁 💫
+    </div>
+
+    <button onclick="sendWhatsApp()">
+        📨 SEND FRIENDSHIP MESSAGE
+    </button>
+
+    <button onclick="toggleFriendshipMusic()" id="friendshipMusicBtn">
+        🔇 STOP MUSIC
+    </button>
+
+    <div class="footer">
+        FRIENDSHIP FOREVER - SHIVA 🫂
+    </div>
+
+</div>
+
+</section>
+
+<script>
+
+/* FIREWORKS */
+
+const canvas = document.getElementById("blast");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize",resizeCanvas);
+
+let particles = [];
+
+function burst(x,y) {
+
+    for(let i=0;i<130;i++) {
+
+        let angle = Math.random()*Math.PI*2;
+        let speed = Math.random()*13+2;
+
+        particles.push({
+            x:x,
+            y:y,
+            dx:Math.cos(angle)*speed,
+            dy:Math.sin(angle)*speed,
+            life:100,
+            color:[
+                "#bfefff",
+                "#c5b5ff",
+                "#ffb3d9",
+                "#ffffff",
+                "#76e4f7"
+            ][Math.floor(Math.random()*5)]
+        });
+    }
+}
+
+function animate() {
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach((p,i)=>{
+
+        p.x += p.dx;
+        p.y += p.dy;
+        p.dy += 0.04;
+        p.life--;
+
+        ctx.globalAlpha = Math.max(0,p.life/100);
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,3,0,Math.PI*2);
+        ctx.fill();
+
+        if(p.life<=0) particles.splice(i,1);
+    });
+
+    ctx.globalAlpha=1;
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+function bigBlast() {
+
+    for(let i=0;i<15;i++) {
+
+        setTimeout(()=>{
+            burst(
+                Math.random()*canvas.width,
+                Math.random()*canvas.height*.8
+            );
+        },i*250);
+    }
+}
+
+/* FLOATING HEARTS */
+
+function floatingHearts() {
+
+    const heart = document.createElement("div");
+
+    heart.className="floating";
+
+    heart.innerHTML=["🤝","🫶","🫂","🌹","🦋","✨"]
+    [Math.floor(Math.random()*6)];
+
+    heart.style.left=Math.random()*100+"vw";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(floatingHearts,400);
+
+/* MUSIC */
+
+const friendshipMusic = document.getElementById("friendshipMusic");
+const friendshipMusicBtn = document.getElementById("friendshipMusicBtn");
+
+async function startMusic() {
+    friendshipMusic.volume = 0.6;
+
+    try {
+        await friendshipMusic.play();
+        friendshipMusicBtn.innerHTML = "🔇 STOP MUSIC";
+    } catch (error) {
+        console.warn("Music will start after a browser-supported user action.");
+        friendshipMusicBtn.innerHTML = "🎵 PLAY MUSIC";
+    }
+}
+
+async function toggleFriendshipMusic() {
+    if(friendshipMusic.paused) {
+        await startMusic();
+    } else {
+        friendshipMusic.pause();
+        friendshipMusicBtn.innerHTML = "🎵 PLAY MUSIC";
+    }
+}
+
+/* ACCEPT FRIENDSHIP */
+
+function acceptFriendship() {
+
+    document.getElementById("proposal").style.display="none";
+
+    document.getElementById("success").style.display="block";
+
+    bigBlast();
+    startMusic();
+
+    for(let i=0;i<5;i++) {
+        setTimeout(()=>{
+            burst(canvas.width/2,canvas.height/2);
+        },i*400);
+    }
+}
+
+/* THINK AGAIN */
+
+function thinkAgain() {
+
+    burst(canvas.width/2,canvas.height/2);
+
+    alert("Please think once more! 🥹🫶");
+}
+
+/* WHATSAPP */
+
+function sendWhatsApp() {
+
+    const phone="918249101497";
+
+    const message=
+    "Hey! 🫶 Thank you for accepting my friendship! "+
+    "Shiva will always be your friend. "+
+    "Let's create beautiful memories together! "+
+    "Forever friends! 🫂🤝🌹";
+
+    const url="https://wa.me/"+phone+
+    "?text="+encodeURIComponent(message);
+
+    window.open(url,"_blank");
+}
+
+</script>
+
+</body>
+</html>
